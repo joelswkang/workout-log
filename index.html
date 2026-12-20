@@ -1,4 +1,4 @@
-<!-- v1.6.7 - 10 Dec 2026, 10:20 PM NZDT: adds 6 calf exercises (barbell calf raise, dumbbell seated calf raise, dumbbell single-leg calf raise, donkey calf raise, deficit calf raise, hack squat calf raise) with form notes and Korean names. v1.6.6 - 19 Nov 2026, 1:17 AM NZDT: stretch hold times are now your own - Settings gets a stretch hold time field (10-120s) that applies to every timed stretch, warm-up and static; the halfway side-switch cue stays at half, and clearing the box restores each stretch's built-in 30-40s time. v1.6.5 - 18 Nov 2026, 12:29 AM NZDT: starting a timed set (e.g. side plank) while a rest is still running now cancels the rest and its sound first, so the set's own countdown file always plays and rest/set beeps cannot overlap; every countdown (rest, timed set, stretch hold) uses the same generated sound file with the same final-5-seconds beeps, Web Audio fallback identical. v1.6.4 - 12 Nov 2026, 12:48 AM NZDT: stretch holds whose instructions say to switch sides halfway now give a distinct double beep at the midpoint (e.g. 20s left of a 40s hold), embedded in the countdown file with a Web Audio fallback; only holds whose own text says halfway - no cue otherwise. v1.6.3 - 12 Nov 2026, 12:43 AM NZDT: static stretch gets a "Previous" button so an accidental Next tap can be undone (static only; stops any running hold timer and its countdown sound). v1.6.2 - 11 Nov 2026, 11:29 PM NZDT: timed sets (e.g. plank) now play the same pre-rendered final-5-seconds countdown file as the rest and stretch timers, so the beeps survive screen lock on iPhone (was: Web Audio only, which iOS throttles when locked or backgrounded); skipping a timed set stops its countdown. v1.6.1 - 11 Nov 2026, 11:23 PM NZDT: conservative eligibility fix - the progression hint now stays silent when a session has no recorded target at log time or the two sessions' targets differ (was: fell back to the current plan target with a disclosure suffix). v1.6 - 11 Nov 2026, 11:15 PM NZDT: weight-progression hint on the workout card (2-for-2: same load, final set beats target by 2+ reps two same-routine sessions running, warm-ups excluded, both sides on one-sided moves; suggest-only, no auto change; sets now also record the planned rep target and whether effort was actually rated). v1.5.2: re-acquires the wake lock if the system releases it while the page stays visible; Settings now shows an "active right now" status line when a lock is actually held (preference vs held-state observability). v1.5.1: hint now shows when a wake-lock request was refused (chip = preference, not lock state); iOS Home Screen hint corrected (works from iOS 18.4). v1.5: Screen Wake Lock keeps the screen on while the app is visible (Settings toggle, default on; re-acquires on return to the tab). v1.4: adds 9 Smith machine exercises (pull: bent-over row, inverted row; push: upright row, decline press; legs: front squat, deadlift, good morning, Bulgarian split squat, seated calf raise). v1.3: Add-workout sheet gains search, primary-muscle filter and sort-by-name. Workout card prefills the last same-routine session max weight with its date (per routine day, warm-up sets excluded). Includes v1.2 (export fallback) and v1.1 (stretch/static beeps) -->
+<!-- v1.6.8 - 20 Dec 2026, 10:47 PM NZDT: photo-based warm-ups and static stretches for Push A, Legs A and Pull A. -->
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -188,7 +188,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline
       <div class="sm" data-i="deleted"></div><div class="opts" id="dels"></div>
       <div class="sm" data-i="recent"></div><div id="recent"></div>
       <button class="link" id="reset"></button>
-      <p class="hint" style="text-align:center;margin:14px 0 6px">v1.6.7 · 10 Dec 2026, 10:20 PM NZDT</p>
+      <p class="hint" style="text-align:center;margin:14px 0 6px">v1.6.8 · 20 Dec 2026, 10:47 PM NZDT</p>
     </section>
   </div>
   <nav id="tabs"></nav>
@@ -310,6 +310,57 @@ push:[["Doorway chest stretch","문틀 가슴 스트레칭","Forearm on a door f
 pull:[["Child’s pose lat stretch","차일드 포즈 광배 스트레칭","Sit back on your heels with your arms reaching forward.","발뒤꿈치에 앉아 팔을 앞으로 길게 뻗으세요.",30,"t"],["Overhead lat side stretch","오버헤드 광배 사이드 스트레칭","Reach one arm overhead and lean away from it. Switch sides halfway.","한 팔을 머리 위로 뻗고 반대쪽으로 기울이세요. 중간에 방향을 바꾸세요.",40,"t"],["Doorway biceps stretch","문틀 이두 스트레칭","Palm on a door frame with the arm straight, turn your body away.","팔을 편 채 손바닥을 문틀에 대고 몸을 반대로 돌리세요.",30,"t"],["Cross-body rear-shoulder stretch","크로스 바디 후면 어깨 스트레칭","Pull one arm across your chest with the other. Switch sides halfway.","한 팔을 반대 팔로 가슴 앞으로 당기세요. 중간에 방향을 바꾸세요.",40,"t"],["Neck side stretch","목 옆 스트레칭","Tilt your ear toward your shoulder, relaxed. Switch sides halfway.","귀를 어깨 쪽으로 편하게 기울이세요. 중간에 방향을 바꾸세요.",40,"t"]],
 legs:[["Standing quad stretch","서서 대퇴사두 스트레칭","Hold your ankle behind you with knees together. Switch legs halfway.","발목을 뒤로 잡고 무릎을 모으세요. 중간에 다리를 바꾸세요.",40,"t"],["Seated hamstring stretch","앉아서 햄스트링 스트레칭","Sit with one leg straight and hinge forward from the hips. Switch halfway.","한 다리를 펴고 앉아 고관절부터 앞으로 숙이세요. 중간에 다리를 바꾸세요.",40,"t"],["Figure-4 glute stretch","피겨4 둔근 스트레칭","Lie back, cross one ankle over the opposite knee and pull the leg in. Switch halfway.","누워서 한쪽 발목을 반대쪽 무릎에 올리고 다리를 당기세요. 중간에 바꾸세요.",40,"t"],["Kneeling hip flexor stretch","니링 고관절 굴곡근 스트레칭","Half-kneel, tuck your pelvis and shift forward. Switch halfway.","한쪽 무릎을 꿇고 골반을 말아 앞으로 체중을 실으세요. 중간에 다리를 바꾸세요.",40,"t"],["Standing calf stretch","서서 종아리 스트레칭","Hands on a wall, one heel down behind you. Switch halfway.","벽을 짚고 한쪽 발뒤꿈치를 뒤에서 바닥에 대세요. 중간에 다리를 바꾸세요.",40,"t"]]};
 STR2.cardio=STR2.legs;
+/* Guide routines for new A sessions. Keep the old lists for B, cardio and already-started sessions. */
+var GUIDE_WARM={
+pushA:[
+ ["Arm Circles (Forward)","팔 돌리기 (앞으로)","Use a full range of motion, slow and controlled.","팔을 크게, 천천히 안정적으로 돌리세요.",20,"r",null],
+ ["Arm Circles (Backward)","팔 돌리기 (뒤로)","Keep your shoulders relaxed, not shrugged.","어깨를 으쓱하지 말고 힘을 빼세요.",20,"r",null],
+ ["Doorframe Chest Opener","문틀 가슴 열기","Hands on the frame, lean gently forward and feel your chest stretch.","문틀에 손을 대고 가슴이 늘어나도록 상체를 살짝 앞으로 기울이세요.",15,"r",null],
+ ["Wall Slide","월 슬라이드","Keep your back flat against the wall and slide your arms up and down without losing contact.","등을 벽에 붙인 채 팔이 벽에서 떨어지지 않도록 위아래로 움직이세요.",10,"r",null],
+ ["Push-Up to Down Dog","푸시업에서 다운독","From a push-up position, push your hips back and up. Hold for 1 sec.","푸시업 자세에서 엉덩이를 뒤쪽 위로 밀고 1초간 유지하세요.",10,"r",null],
+ ["Shoulder W/T/Y","어깨 W/T/Y","Lie face down and lift your arms off the floor into each letter shape.","엎드려 팔을 바닥에서 들어 W, T, Y 모양을 차례로 만드세요.",8,"r",["8 reps each","각 모양 8회"]]
+],
+legsA:[
+ ["Leg Swings (Forward/Backward)","레그 스윙 (앞뒤)","Hold something for balance. Swing your leg forward and back through its full range.","균형을 잡을 곳을 짚고 다리를 앞뒤로 크게 흔드세요.",15,"r",["15 each leg","각 다리 15회"]],
+ ["Leg Swings (Side to Side)","레그 스윙 (좌우)","Swing your leg across your body and out to the side.","다리를 몸 앞을 가로질러 안쪽으로, 이어서 바깥쪽으로 흔드세요.",15,"r",["15 each leg","각 다리 15회"]],
+ ["Hip Circles","힙 서클","Hands on hips, make big circles before lifting.","손을 허리에 대고 골반으로 큰 원을 그리세요.",10,"d",null],
+ ["Bodyweight Squat with Pause","맨몸 정지 스쿼트","Pause for 2 sec at the bottom to engage your quads and check your depth.","가장 낮은 자세에서 2초간 멈춰 허벅지 앞쪽에 힘이 들어가는지와 깊이를 확인하세요.",10,"r",null],
+ ["Glute Bridge (bodyweight)","맨몸 글루트 브리지","Engage your glutes before loading your spine. Squeeze your glutes at the top.","척추에 하중을 싣기 전에 엉덩이 근육을 활성화하세요. 가장 높이 올라왔을 때 엉덩이에 힘을 주세요.",15,"r",null],
+ ["High Knee Marches","하이 니 마치","Drive your knees up with control to warm up your hip flexors and core.","무릎을 천천히 힘 있게 들어 올려 고관절 굴곡근과 코어를 준비하세요.",20,"r",null]
+],
+pullA:[
+ ["Cat-Cow","캣카우","On all fours, round your back up (cat), then let it dip (cow). Move slowly and with control.","네발 자세에서 등을 위로 둥글게 말았다가 아래로 내려주세요. 천천히 안정적으로 움직이세요.",10,"r",null],
+ ["Thoracic Rotation","흉추 회전","Sit with hands behind your head. Rotate your torso to each side, keeping your hips still.","앉아서 손을 머리 뒤에 대고 골반을 고정한 채 상체를 좌우로 돌리세요.",10,"s",null],
+ ["Dead Hang from Bar","바 데드행","Hang from a securely locked Smith machine bar.","확실히 고정된 스미스 머신 바에 매달리세요.",20,"t",{"max":30,"each":""}],
+ ["Scapular Retractions","견갑골 모으기","Stand or sit, squeeze your shoulder blades together and hold for 2 sec each rep.","서거나 앉아서 날개뼈를 뒤로 모은 뒤 매번 2초간 유지하세요.",15,"r",null],
+ ["Light Face Pull Activation","가벼운 페이스 풀","Use a light cable weight to warm up your rear delts.","가벼운 케이블 무게로 어깨 뒤쪽 근육을 준비하세요.",15,"r",null]
+]
+};
+var GUIDE_STATIC={
+pushA:[
+ ["Doorframe Chest Stretch","문틀 가슴 스트레칭","Stand in a doorway with your arm at 90 degrees and gently lean through.","문틀에 팔을 90도로 대고 상체를 문 안쪽으로 살짝 기울이세요.",45,"t",{"max":0,"each":"side"}],
+ ["Overhead Tricep Stretch","오버헤드 삼두 스트레칭","Bend your arm behind your head and use the other hand to pull your elbow gently.","한쪽 팔을 머리 뒤로 굽히고 반대 손으로 팔꿈치를 살짝 당기세요.",30,"t",{"max":0,"each":"arm"}],
+ ["Cross-Body Shoulder Stretch","크로스바디 어깨 스트레칭","Pull one arm straight across your chest and press it gently with the other arm.","한쪽 팔을 편 채 가슴 앞으로 가로지르고 반대 팔로 살짝 당기세요.",30,"t",{"max":0,"each":"side"}],
+ ["Sleeper Stretch","슬리퍼 스트레칭","Lie on your side with your arm out at 90 degrees and rotate your forearm toward the floor.","옆으로 누워 팔을 90도로 두고 아래팔을 바닥 쪽으로 돌리세요.",30,"t",{"max":0,"each":"side"}],
+ ["Child's Pose","차일드 포즈","Bend your knees, reach your arms forward along the floor and breathe deeply.","무릎을 굽히고 팔을 바닥을 따라 앞으로 뻗은 채 깊게 호흡하세요.",30,"t",{"max":0,"each":""}]
+],
+legsA:[
+ ["Standing Quad Stretch","서서 대퇴사두 스트레칭","Hold your foot behind you and stand tall. Use a wall or a locked Smith machine bar for balance.","발을 뒤로 잡고 몸을 곧게 세우세요. 벽이나 고정된 스미스 머신 바를 짚어 균형을 잡으세요.",45,"t",{"max":60,"each":"leg"}],
+ ["Pigeon Pose / Figure-4","피전 포즈 / 피겨4","Lie on your back. Cross one ankle over the opposite knee and pull toward your chest.","등을 대고 누워 한쪽 발목을 반대쪽 무릎 위에 올리고 가슴 쪽으로 당기세요.",45,"t",{"max":0,"each":"side"}],
+ ["Hamstring Stretch (seated)","앉아서 햄스트링 스트레칭","Sit with your legs apart. Hinge from the hips, not the spine, and reach toward your foot.","다리를 벌리고 앉아 허리가 아닌 고관절부터 접으며 발 쪽으로 손을 뻗으세요.",30,"t",{"max":0,"each":"leg"}],
+ ["Hip Flexor Lunge Stretch","런지 고관절 굴곡근 스트레칭","Kneel on one knee and gently lean forward to stretch your hip flexors.","한쪽 무릎을 바닥에 대고 상체를 살짝 앞으로 기울이세요.",30,"t",{"max":0,"each":"side"}],
+ ["Seated Piriformis Stretch","앉아서 이상근 스트레칭","Sit tall, cross one ankle over the opposite knee and lean slightly forward.","허리를 세우고 앉아 한쪽 발목을 반대쪽 무릎 위에 올린 뒤 살짝 앞으로 기울이세요.",30,"t",{"max":0,"each":"side"}],
+ ["Child's Pose","차일드 포즈","Sit back toward your heels, reach forward and relax your back after squats.","엉덩이를 발뒤꿈치 쪽으로 보내고 팔을 앞으로 뻗어 등을 편안하게 풀어주세요.",30,"t",{"max":0,"each":""}],
+ ["Supine Twist","누워서 몸통 비틀기","Lie on your back and gently bring both knees to one side.","등을 대고 누워 두 무릎을 함께 한쪽으로 부드럽게 넘기세요.",30,"t",{"max":0,"each":"side"}]
+],
+pullA:[
+ ["Lat Stretch","광배근 스트레칭","Grab a bar or door frame overhead to one side and lean away to feel the stretch in your lat.","한쪽 머리 위의 바나 문틀을 잡고 몸을 반대쪽으로 기울여 광배근을 늘리세요.",30,"t",{"max":0,"each":"side"}],
+ ["Child's Pose (arms to side)","차일드 포즈 (팔을 옆으로)","Rest your arms to the side, not forward, to target your lats.","광배근을 늘릴 수 있도록 팔을 앞이 아닌 옆에 내려놓으세요.",30,"t",{"max":0,"each":""}],
+ ["Bicep Stretch","이두 스트레칭","Extend your arm behind you against a wall, palm facing forward. Rotate slightly away.","손바닥이 앞을 향하게 한쪽 팔을 몸 뒤 벽에 대고 몸을 반대쪽으로 살짝 돌리세요.",30,"t",{"max":0,"each":"arm"}],
+ ["Upper Trap Stretch","상부 승모근 스트레칭","Bring your ear toward your shoulder. Press gently with the same-side hand and keep the opposite shoulder down.","귀를 어깨 쪽으로 기울이고 같은 쪽 손으로 살짝 누르세요. 반대쪽 어깨는 내린 채 유지하세요.",30,"t",{"max":0,"each":"side"}],
+ ["Thoracic Extension","흉추 펴기","Place a rolled towel under your mid-back, not your lower back. Reach overhead and let your upper back extend.","말아 놓은 수건을 허리가 아닌 등 가운데에 대고 팔을 머리 위로 뻗어 등을 펴세요.",60,"t",{"max":0,"each":""}]
+]
+};
 var phTarget={warm:300,cardio:1800};
 
 
@@ -478,7 +529,7 @@ function wavFor(total,half){var sr=8000,n=Math.round((total+.7)*sr),buf=new Arra
  ws(0,"RIFF");v.setUint32(4,36+n,true);ws(8,"WAVEfmt ");v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,sr,true);v.setUint32(28,sr,true);v.setUint16(32,1,true);v.setUint16(34,8,true);ws(36,"data");v.setUint32(40,n,true);
  u.fill(128,44);
  function tone(at,f,d){var s0=Math.round(at*sr),len=Math.round(d*sr);for(var i=0;i<len;i++){var j=s0+i;if(j<0||j>=n)break;u[44+j]=128+Math.round(Math.sin(6.2832*f*i/sr)*110*Math.min(1,i/60,(len-i)/60))}}
- for(var k=5;k>=1;k--)if(total-k>=0)tone(total-k,880,.15);if(half>5){tone(total-half,880,.12);tone(total-half+.18,880,.12)}tone(total,440,.55);return buf}
+ for(var k=5;k>=1;k--)if(total-k>=0&&k!==half)tone(total-k,880,.15);if(half>0){tone(total-half,880,.12);tone(total-half+.18,880,.12)}tone(total,440,.55);return buf}
 function stopAudio(){if(rAudio){try{rAudio.pause();URL.revokeObjectURL(rAudio.src)}catch(e){}rAudio=null}audioOK=false}
 function startAudio(total,seek,half){stopAudio();if(!S.beep||typeof Audio==="undefined")return;
  try{var url=URL.createObjectURL(new Blob([wavFor(total,half)],{type:"audio/wav"})),a=new Audio(url);rAudio=a;
@@ -591,7 +642,7 @@ function renderNext(cur){var c=$("nextcard"),t=L(),nx=null,nrk=cur.rk,core=cur.c
  bt.appendChild(ib("sw",ICON.dis,t.dis,function(){dislikeRow(nx,nrk)}));bt.appendChild(ib("dl",ICON.skip,t.skipEx,function(){skipExercise(nx,nrk)}));top.appendChild(bt);c.appendChild(top)}
 
 /* ---------- workout session: warm-up, dynamic stretch, main, core, cardio ---------- */
-function newSess(){var n=Date.now(),ph=incOn("warm")?"warm":(isCardioDay()?"cardio":incOn("stretch")?"stretch":"main");S.sess={id:uid(),date:today(),start:n,rt:R(),ck:coreKey(),ph:ph,si:0,t:{warm:{},stretch:{},main:{},core:{},cardio:{},static:{}}};if(ph==="stretch")S.sess.t.stretch.s=n;if(ph==="main")S.sess.t.main.s=n;phFlag={};stEnd=null;stBeep={};save()}
+function newSess(){var n=Date.now(),ph=incOn("warm")?"warm":(isCardioDay()?"cardio":incOn("stretch")?"stretch":"main");S.sess={id:uid(),date:today(),start:n,rt:R(),ck:coreKey(),ph:ph,si:0,stretchGuide:true,t:{warm:{},stretch:{},main:{},core:{},cardio:{},static:{}}};if(ph==="stretch")S.sess.t.stretch.s=n;if(ph==="main")S.sess.t.main.s=n;phFlag={};stEnd=null;stBeep={};save()}
 function lastT(s){var m=s.start;["warm","stretch","main","core","cardio"].forEach(function(k){var p=s.t[k]||{};m=Math.max(m,p.s||0,p.e||0)});return m}
 function closeSess(inc){var s=S.sess;if(!s)return;s.end=inc?lastT(s):Date.now();if(inc)s.inc=true;S.hist.push(s);S.sess=null;save()}
 function closeStale(){var s=S.sess;if(s&&s.date!==today()){if(s.t.core&&s.t.core.e)S.doneOn=s.date;closeSess(true)}}
@@ -608,7 +659,7 @@ function track(){var s=S.sess;if(!s||(s.ph!=="main"&&s.ph!=="cardio"))return;var
 function phTick(){var s=S.sess;if(!s){clearInterval(phTimer);phTimer=null;return}
  var key=s.ph==="warm"?"warm":s.ph==="cardio"?"cardio":null;
  if(key&&s.t[key].s){var n=$("ph-num");if(n){var ms=Date.now()-s.t[key].s,tg=key==="cardio"?cardioTarget():phTarget[key];n.textContent=fd(ms);var b=$("ph-bar");if(b)b.style.width=Math.min(100,ms/(tg*10))+"%";if(ms>=tg*1000&&!phFlag[key]){phFlag[key]=1;beep(660,.4)}}}
- if((s.ph==="stretch"||s.ph==="static")&&stEnd!==null){var rem=Math.ceil((stEnd-Date.now())/1000),sn=$("st-num");if(rem<=0){if(!audioOK)beep(440,.5);stEnd=null;stopRest(true);renderWork();return}var hh=stHalfCur(s);if(hh&&rem<=hh&&!stBeep.h){stBeep.h=1;if(!audioOK){beep(880,.12);setTimeout(function(){if(!audioOK)beep(880,.12)},180)}}if(rem<=5&&!stBeep[rem]){stBeep[rem]=1;if(!audioOK)beep(880,.15)}if(sn)sn.textContent=rem}}
+ if((s.ph==="stretch"||s.ph==="static")&&stEnd!==null){var rem=Math.ceil((stEnd-Date.now())/1000),sn=$("st-num");if(rem<=0){if(!audioOK)beep(440,.5);stEnd=null;stopRest(true);renderWork();return}var hh=stHalfCur(s);if(hh&&rem<=hh&&!stBeep.h){stBeep.h=1;if(rem===hh)stBeep[rem]=1;if(!audioOK){beep(880,.12);setTimeout(function(){if(!audioOK)beep(880,.12)},180)}}if(rem<=5&&!stBeep[rem]){stBeep[rem]=1;if(!audioOK)beep(880,.15)}if(sn)sn.textContent=rem}}
 function startPh(){clearInterval(phTimer);phTimer=setInterval(phTick,500);phTick()}
 function renderStart(c){var t=L(),d=el("div","mid");d.appendChild(el("div","sub",t.today));d.appendChild(el("div","exn",todayName()));
  d.appendChild(el("div","sub",isCardioDay()?t.cardioInfo(S.cardioMin||50):t.startInfo(active(R()).length,coreOn()?active(coreKey()).length:0)));var b=el("button","big",t.startW);b.addEventListener("click",function(){newSess();render()});d.appendChild(b);c.appendChild(d)}
@@ -629,17 +680,20 @@ function renderMachine(c,key){var t=L(),s=S.sess,p=s.t[key],target=key==="cardio
  else{var m=el("div","mid2");m.appendChild(el("div","sub",t[p.m||mc]));var n=el("div","num");n.id="ph-num";m.appendChild(n);var bar=el("div","bar"),i=el("i");i.id="ph-bar";bar.appendChild(i);m.appendChild(bar);c.appendChild(m);
   var dn=el("button","big",t.done);dn.addEventListener("click",function(){p.e=Date.now();save();if(key==="warm")enterStretch();else afterCardio()});c.appendChild(dn);startPh()}}
 function uTxt(v,u){return L().uf[u](v)}
-/* halfway side-switch cue: only timed holds whose own instructions say to switch halfway */
-function stDur(it){return it[5]==="t"&&S.stretchSecs>=10?S.stretchSecs:it[4]}
-function stHalf(it){return it[5]==="t"&&/halfway/i.test(it[2])?stDur(it)/2:0}
-function stHalfCur(s){var pk=dayOf(s.rt),src=s.ph==="static"?STR2:STR,list=src[pk]||src.push,it=list[Math.min(s.si||0,list.length-1)];return it?stHalf(it):0}
-function renderStretch(c,kind){kind=kind||"stretch";var t=L(),s=S.sess,pk=dayOf(s.rt),src=kind==="static"?STR2:STR,list=src[pk]||src.push,i=Math.min(s.si||0,list.length-1),it=list[i],ko=S.lang==="ko",head=el("div","head");
+/* Guide timing is per limb where marked; the existing setting overrides the total hold. */
+function stretchList(s,kind){var isStatic=kind==="static",guide=isStatic?GUIDE_STATIC:GUIDE_WARM,old=isStatic?STR2:STR;return (s.stretchGuide&&guide[s.rt])||old[dayOf(s.rt)]||old.push}
+function stEach(it){return it[5]==="t"&&it[6]&&it[6].each}
+function stDur(it){return it[5]==="t"&&S.stretchSecs>=10?S.stretchSecs:it[4]*(stEach(it)?2:1)}
+function stHalf(it){return it[5]==="t"&&(stEach(it)||/halfway/i.test(it[2]))?stDur(it)/2:0}
+function stHalfCur(s){var list=stretchList(s,s.ph),it=list[Math.min(s.si||0,list.length-1)];return it?stHalf(it):0}
+function stGuideLabel(it,ko){var meta=it[6],label=uTxt(it[4]+(meta.max?"–"+meta.max:""),"t");if(!meta.each)return label;var limb={side:["side","쪽"],arm:["arm","팔"],leg:["leg","다리"]}[meta.each];return ko?"각 "+limb[1]+" "+label:label+" each "+limb[0]}
+function renderStretch(c,kind){kind=kind||"stretch";var t=L(),s=S.sess,list=stretchList(s,kind),i=Math.min(s.si||0,list.length-1),it=list[i],ko=S.lang==="ko",head=el("div","head");
  head.appendChild(el("h2",null,kind==="static"?t.staticS:t.stretch));head.appendChild(el("span","meta",(i+1)+"/"+list.length));c.appendChild(head);
  c.appendChild(el("div","exn",ko?it[1]:it[0]));c.appendChild(el("div","sub",ko?it[3]:it[2]));
  var box=el("div","mid2");
  if(it[5]==="t"){if(stEnd!==null){var n=el("div","num");n.id="st-num";n.textContent=Math.max(0,Math.ceil((stEnd-Date.now())/1000));box.appendChild(n);startPh()}
-  else{box.appendChild(el("div","nxl",uTxt(stDur(it),"t")));var b=el("button","ghost",t.start);b.addEventListener("click",function(){audio();stEnd=Date.now()+stDur(it)*1000;stBeep={};startAudio(stDur(it),0,stHalf(it));renderWork()});box.appendChild(b)}}
- else{var vv=el("div","num");vv.style.fontSize="30px";vv.textContent=uTxt(it[4],it[5]);box.appendChild(vv)}
+  else{var dur=stDur(it),meta=it[6];box.appendChild(el("div","nxl",meta?stGuideLabel(it,ko):uTxt(dur,"t")));if(meta&&(meta.max||meta.each||dur!==it[4]))box.appendChild(el("div","sub",ko?"타이머: "+uTxt(dur,"t")+(meta.each?" · 중간에 교대":""):"Timer: "+uTxt(dur,"t")+(meta.each?" · switch halfway":"")));var b=el("button","ghost",t.start);b.addEventListener("click",function(){audio();stEnd=Date.now()+dur*1000;stBeep={};startAudio(dur,0,stHalf(it));renderWork()});box.appendChild(b)}}
+ else{var vv=el("div","num");vv.style.fontSize="30px";vv.textContent=it[6]?it[6][ko?1:0]:uTxt(it[4],it[5]);box.appendChild(vv)}
  c.appendChild(box);
  function fin(){stEnd=null;stopAudio();s.t[kind]=s.t[kind]||{};s.t[kind].e=Date.now();if(kind==="static")finishSess();else enterMain()}
  var last=i===list.length-1,nx=el("button","big",last?(kind==="static"?t.finishStatic:t.finishStretch):t.next);nx.addEventListener("click",function(){stEnd=null;stopAudio();if(last)fin();else{s.si=i+1;save();renderWork()}});c.appendChild(nx);
