@@ -1,4 +1,4 @@
-<!-- v1.6.8 - 20 Dec 2026, 10:47 PM NZDT: photo-based warm-ups and static stretches for Push A, Legs A and Pull A. -->
+<!-- v1.6.9 - 20 Dec 2026, 11:08 PM NZDT: share the photo-based warm-ups and static stretches across A and B strength routines. -->
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -188,7 +188,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline
       <div class="sm" data-i="deleted"></div><div class="opts" id="dels"></div>
       <div class="sm" data-i="recent"></div><div id="recent"></div>
       <button class="link" id="reset"></button>
-      <p class="hint" style="text-align:center;margin:14px 0 6px">v1.6.8 · 20 Dec 2026, 10:47 PM NZDT</p>
+      <p class="hint" style="text-align:center;margin:14px 0 6px">v1.6.9 · 20 Dec 2026, 11:08 PM NZDT</p>
     </section>
   </div>
   <nav id="tabs"></nav>
@@ -642,7 +642,7 @@ function renderNext(cur){var c=$("nextcard"),t=L(),nx=null,nrk=cur.rk,core=cur.c
  bt.appendChild(ib("sw",ICON.dis,t.dis,function(){dislikeRow(nx,nrk)}));bt.appendChild(ib("dl",ICON.skip,t.skipEx,function(){skipExercise(nx,nrk)}));top.appendChild(bt);c.appendChild(top)}
 
 /* ---------- workout session: warm-up, dynamic stretch, main, core, cardio ---------- */
-function newSess(){var n=Date.now(),ph=incOn("warm")?"warm":(isCardioDay()?"cardio":incOn("stretch")?"stretch":"main");S.sess={id:uid(),date:today(),start:n,rt:R(),ck:coreKey(),ph:ph,si:0,stretchGuide:true,t:{warm:{},stretch:{},main:{},core:{},cardio:{},static:{}}};if(ph==="stretch")S.sess.t.stretch.s=n;if(ph==="main")S.sess.t.main.s=n;phFlag={};stEnd=null;stBeep={};save()}
+function newSess(){var n=Date.now(),ph=incOn("warm")?"warm":(isCardioDay()?"cardio":incOn("stretch")?"stretch":"main");S.sess={id:uid(),date:today(),start:n,rt:R(),ck:coreKey(),ph:ph,si:0,stretchGuide:2,t:{warm:{},stretch:{},main:{},core:{},cardio:{},static:{}}};if(ph==="stretch")S.sess.t.stretch.s=n;if(ph==="main")S.sess.t.main.s=n;phFlag={};stEnd=null;stBeep={};save()}
 function lastT(s){var m=s.start;["warm","stretch","main","core","cardio"].forEach(function(k){var p=s.t[k]||{};m=Math.max(m,p.s||0,p.e||0)});return m}
 function closeSess(inc){var s=S.sess;if(!s)return;s.end=inc?lastT(s):Date.now();if(inc)s.inc=true;S.hist.push(s);S.sess=null;save()}
 function closeStale(){var s=S.sess;if(s&&s.date!==today()){if(s.t.core&&s.t.core.e)S.doneOn=s.date;closeSess(true)}}
@@ -681,7 +681,8 @@ function renderMachine(c,key){var t=L(),s=S.sess,p=s.t[key],target=key==="cardio
   var dn=el("button","big",t.done);dn.addEventListener("click",function(){p.e=Date.now();save();if(key==="warm")enterStretch();else afterCardio()});c.appendChild(dn);startPh()}}
 function uTxt(v,u){return L().uf[u](v)}
 /* Guide timing is per limb where marked; the existing setting overrides the total hold. */
-function stretchList(s,kind){var isStatic=kind==="static",guide=isStatic?GUIDE_STATIC:GUIDE_WARM,old=isStatic?STR2:STR;return (s.stretchGuide&&guide[s.rt])||old[dayOf(s.rt)]||old.push}
+/* Older sessions retain their original lists so a saved card index still points to the same exercise. */
+function stretchList(s,kind){var isStatic=kind==="static",guide=isStatic?GUIDE_STATIC:GUIDE_WARM,old=isStatic?STR2:STR;var day=dayOf(s.rt),key=s.stretchGuide===2?day+"A":s.rt;return (s.stretchGuide&&guide[key])||old[day]||old.push}
 function stEach(it){return it[5]==="t"&&it[6]&&it[6].each}
 function stDur(it){return it[5]==="t"&&S.stretchSecs>=10?S.stretchSecs:it[4]*(stEach(it)?2:1)}
 function stHalf(it){return it[5]==="t"&&(stEach(it)||/halfway/i.test(it[2]))?stDur(it)/2:0}
